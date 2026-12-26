@@ -1,21 +1,25 @@
 # Animate with GSAP
 
-A scroll-driven agency showcase ("We Think Elastic") built with **Next.js**, **React**, **Tailwind CSS** and **GSAP**. It started as a plain HTML page and is now a Next.js App Router project. The HTML version is still in the Git history.
+A scroll-driven agency page ("We Think Elastic") built with Next.js and GSAP. It began as a plain HTML page. That version is still in the Git history.
+
+![The hero section of the page](docs/screenshot.png)
 
 ## Features
 
 - Nine-frame preloader that collapses into the page
 - Navbar that hides on scroll down and returns on scroll up
-- Full-screen mobile menu with an animated hamburger icon
+- Full-screen menu on phones, with an animated hamburger icon
 - Custom cursor that follows the mouse over the project cards
 - Brand video that widens as you scroll
-- Text reveals and a pinned, horizontally scrolling "Expertise" section with ScrollTrigger
+- Text reveals and a pinned "Expertise" section that scrolls sideways
 
-## Tech stack
+## Built with
 
-Next.js 16 (App Router), React 19, Tailwind CSS 3, GSAP 3 with ScrollTrigger
+Next.js 16 (App Router), React 19, Tailwind CSS 3 and GSAP 3 with ScrollTrigger.
 
-## Getting started
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
 git clone https://github.com/muhammadhussain29/Animated-site-with-GSAP.git
@@ -24,16 +28,27 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Use `npm run build` and `npm start` for a production build.
+Then open http://localhost:3000.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds for production |
+| `npm start` | Serves the production build |
+| `npm run build:pages` | Builds a static version for GitHub Pages into `out` |
+| `npm run deploy` | Builds that version and pushes it to the `gh-pages` branch |
 
 ## Project structure
 
-```text
-public/asset/                    Images, icons and videos
-src/app/                         Layout, page and global styles
-src/components/AnimatedSite.js   The page and its GSAP animations
+```
+src/
+├── app/                            Layout, page and global styles
+├── components/                     One file per section, put together in AnimatedSite.js
+├── data/site.js                    Navigation, loader frames, logos and expertise lists
+├── hooks/useSiteAnimations.js      Every GSAP animation
+└── lib/asset.js                    Addresses of files in public/asset
 ```
 
 ## Author
 
-**Muhammad Hussain Mughal** · [LinkedIn](https://www.linkedin.com/in/muhammad-hussain-mughal-213069248/)
+[Muhammad Hussain](https://www.linkedin.com/in/muhammad-hussain-mughal-213069248/)
